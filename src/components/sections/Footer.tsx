@@ -1,6 +1,6 @@
-import type { Dictionary, Locale } from "@/src/i18n";
+import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
-import { navIds } from "@/src/lib/nav";
+import { navItems } from "@/src/lib/nav";
 import { Icon } from "../Icon";
 import { Logo } from "../Logo";
 import { Section, ui, cx } from "../ui";
@@ -23,11 +23,11 @@ function FooterLink({ l }: { l: LinkItem }) {
   );
 }
 
-export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
+export function Footer({ t }: { t: Dictionary }) {
   const f = t.footer;
-  const links = contactLinks(t);
+  const links = contactLinks();
   return (
-    <Section id="footer" as="footer" minHeight={820} innerClassName={s.inner}>
+    <Section id="footer" as="footer" minHeight={0} innerClassName={s.inner}>
       <div className={cx("glass", s.card)} data-reveal>
         <div className={s.cols}>
           <div className={s.brand}>
@@ -47,8 +47,7 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
                 {f.emailMe}
                 <Icon name="arrowRight" size={18} />
               </a>
-              <a href={profile.resume} download className={cx("glass", ui.btn, ui.btnGlass, s.btnSm, s.btnCv)}>
-                <Icon name="download" size={18} />
+              <a href="/cv" className={cx("glass", ui.btn, ui.btnGlass, s.btnSm, s.btnCv)}>
                 {f.cv}
               </a>
             </div>
@@ -57,9 +56,9 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
           <div className={s.colContacts}>
             <h2 className={s.colTitle}>{f.contactsTitle}</h2>
             <div className={s.links}>
-              <FooterLink l={links.email} />
               <FooterLink l={links.telegram} />
               <FooterLink l={links.phone} />
+              <FooterLink l={links.email} />
             </div>
           </div>
 
@@ -71,11 +70,11 @@ export function Footer({ t, locale }: { t: Dictionary; locale: Locale }) {
             </div>
           </div>
 
-          <nav aria-label={locale === "uk" ? "Навігація у футері" : "Footer"} className={s.colNav}>
+          <nav aria-label="Навігація у футері" className={s.colNav}>
             <h2 className={s.colTitle}>{f.navTitle}</h2>
-            {navIds.map((id) => (
-              <a key={id} href={`#${id}`} className={s.navLink}>
-                {t.nav[id]}
+            {navItems.map((n) => (
+              <a key={n.id} href={n.href} className={s.navLink}>
+                {t.nav[n.id]}
               </a>
             ))}
           </nav>

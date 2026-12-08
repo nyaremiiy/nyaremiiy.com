@@ -52,7 +52,7 @@
 @media (max-width: 767px) {
   .button {
     right: 16px;
-    bottom: 16px;
+    bottom: calc(88px + env(safe-area-inset-bottom));
     width: 48px;
     height: 48px;
   }

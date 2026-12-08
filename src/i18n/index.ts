@@ -1,17 +1,11 @@
 import uk from "./uk.json";
-import en from "./en.json";
 
-export type Locale = "uk" | "en";
+/** The site is Ukrainian-only for now. Keep the Locale type so an English version can be added back later. */
+export type Locale = "uk";
 export type Dictionary = typeof uk;
 
-// en.json must have exactly the same shape as uk.json.
-const dictionaries: Record<Locale, Dictionary> = { uk, en: en satisfies Dictionary };
-
-export const locales: Locale[] = ["uk", "en"];
-
-export function getDictionary(locale: Locale): Dictionary {
-  return dictionaries[locale];
+export function getDictionary(_locale: Locale = "uk"): Dictionary {
+  return uk;
 }
 
-export const localePath: Record<Locale, string> = { uk: "/", en: "/en" };
-export const htmlLang: Record<Locale, string> = { uk: "uk", en: "en" };
+export const htmlLang: Record<Locale, string> = { uk: "uk" };

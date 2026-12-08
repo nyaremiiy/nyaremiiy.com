@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     qualities: [75, 90],
     formats: ["image/avif", "image/webp"],
   },
+  // the English version was removed: send old /en links to the home page
+  async redirects() {
+    return [{ source: "/en/:path*", destination: "/", permanent: true }];
+  },
   async headers() {
     const week = "public, max-age=604800, stale-while-revalidate=2592000";
     return [
@@ -16,7 +20,7 @@ const nextConfig: NextConfig = {
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: week }] },
       { source: "/resume/:path*", headers: [{ key: "Cache-Control", value: week }] },
       { source: "/cv/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
-      { source: "/(og.png|icon.svg)", headers: [{ key: "Cache-Control", value: week }] },
+      { source: "/(og.png|icon.svg|icon-512.png|apple-icon.png|favicon.ico)", headers: [{ key: "Cache-Control", value: week }] },
       {
         source: "/:path*",
         headers: [

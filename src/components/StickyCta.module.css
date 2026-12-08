@@ -1,0 +1,41 @@
+.wrap {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: block;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 55%, transparent);
+    pointer-events: none;
+  }
+
+  .btn {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--grad);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 10px 30px var(--glow);
+  }
+
+  .btn:hover {
+    color: #fff;
+  }
+
+  /* keep the last lines of the page above the pinned button */
+  :global(body) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}

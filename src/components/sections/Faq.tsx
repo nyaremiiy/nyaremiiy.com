@@ -1,0 +1,27 @@
+import type { Dictionary } from "@/src/i18n";
+import { Icon } from "../Icon";
+import { Section, SectionHead, cx } from "../ui";
+import s from "./Faq.module.css";
+
+/** Native <details> accordion: works without JavaScript and with the keyboard. */
+export function Faq({ t, num }: { t: Dictionary; num: string }) {
+  const f = t.home.faq;
+  return (
+    <Section id="faq" minHeight={0} innerClassName={s.inner} labelledBy="faq-title">
+      <SectionHead num={num} label={f.label} title={f.title} titleId="faq-title" />
+      <div className={s.list} data-reveal-stagger>
+        {f.items.map((it) => (
+          <details key={it.q} className={cx("glass", s.item)}>
+            <summary className={s.q}>
+              <span>{it.q}</span>
+              <span className={s.icon} aria-hidden="true">
+                <Icon name="plus" size={18} />
+              </span>
+            </summary>
+            <p className={s.a}>{it.a}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  );
+}

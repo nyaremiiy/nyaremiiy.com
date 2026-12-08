@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Dictionary, Locale } from "@/src/i18n";
+import { usePathname } from "next/navigation";
+import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
-import { navIds } from "@/src/lib/nav";
+import { navItems } from "@/src/lib/nav";
 import { Icon } from "../Icon";
 import { Logo } from "../Logo";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import s from "./Header.module.css";
 
+type Props = { t: Dictionary };
 
-type Props = { locale: Locale; t: Dictionary };
-
-export function Header({ locale, t }: Props) {
+export function Header({ t }: Props) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const openBtn = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -50,7 +50,7 @@ export function Header({ locale, t }: Props) {
 
   // close the menu if the viewport grows past the mobile breakpoint
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1200px)");
+    const mq = window.matchMedia("(min-width: 1100px)");
     const onChange = () => mq.matches && setMenuOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -58,10 +58,11 @@ export function Header({ locale, t }: Props) {
 
   const close = () => setMenuOpen(false);
 
-  // Unlock scrolling first, then scroll — otherwise the body lock cancels the smooth scroll.
+  // "/#id" on the home page: unlock scrolling first, then scroll smoothly.
   const goTo = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const hash = e.currentTarget.getAttribute("href") ?? "";
-    const target = hash.startsWith("#") ? document.getElementById(hash.slice(1)) : null;
+    const href = e.currentTarget.getAttribute("href") ?? "";
+    const hash = href.startsWith("/#") ? href.slice(1) : href.startsWith("#") ? href : "";
+    const target = hash && pathname === "/" ? document.getElementById(hash.slice(1)) : null;
     if (!target) return close();
     e.preventDefault();
     close();
@@ -73,25 +74,24 @@ export function Header({ locale, t }: Props) {
     );
   };
 
+  const current = (href: string) => (href === pathname ? "page" : undefined);
+
   return (
     <header className={s.header}>
       <div className={`glass ${s.bar}`}>
         <Logo label={t.ui.home} />
-        <nav aria-label={locale === "uk" ? "Головна навігація" : "Main"} className={s.nav}>
-          {navIds.map((id) => (
-            <a key={id} href={`#${id}`} className={s.navLink}>
-              {t.nav[id]}
+        <nav aria-label="Головна навігація" className={s.nav}>
+          {navItems.map((n) => (
+            <a key={n.id} href={n.href} className={s.navLink} aria-current={current(n.href)} onClick={goTo}>
+              {t.nav[n.id]}
             </a>
           ))}
         </nav>
         <div className={s.controls}>
-          <div className={s.desktopOnly}>
-            <LanguageSwitcher locale={locale} ui={t.ui} />
-          </div>
           <ThemeToggle label={t.ui.theme} />
-          <a href={profile.resume} download className={`${s.cv} ${s.desktopOnly}`}>
-            <Icon name="download" size={18} />
-            {t.header.cv}
+          <a href={profile.telegram} target="_blank" rel="noopener noreferrer" className={`${s.cta} ${s.desktopOnly}`}>
+            <Icon name="telegram" size={18} />
+            {t.ui.write}
           </a>
           <button
             ref={openBtn}
@@ -117,24 +117,23 @@ export function Header({ locale, t }: Props) {
         hidden={!menuOpen}
       >
         <div className={s.menuTop}>
-          <Logo label={t.ui.home} onClick={goTo} />
+          <Logo label={t.ui.home} onClick={close} />
           <button ref={closeBtn} type="button" className={`glass ${s.iconBtn}`} aria-label={t.ui.menuClose} onClick={close}>
             <Icon name="close" size={20} />
           </button>
         </div>
-        <nav aria-label={locale === "uk" ? "Мобільна навігація" : "Mobile"} className={s.menuNav}>
-          {navIds.map((id, i) => (
-            <a key={id} href={`#${id}`} className={s.menuLink} onClick={goTo}>
+        <nav aria-label="Мобільна навігація" className={s.menuNav}>
+          {navItems.map((n, i) => (
+            <a key={n.id} href={n.href} className={s.menuLink} aria-current={current(n.href)} onClick={goTo}>
               <span className={s.menuNum}>0{i + 1}</span>
-              {t.nav[id]}
+              {t.nav[n.id]}
             </a>
           ))}
         </nav>
         <div className={s.menuFoot}>
-          <LanguageSwitcher locale={locale} ui={t.ui} onNavigate={close} wide />
-          <a href={profile.resume} download className={`${s.cv} ${s.cvWide}`}>
-            <Icon name="download" size={18} />
-            {t.header.cv}
+          <a href={profile.telegram} target="_blank" rel="noopener noreferrer" className={`${s.cta} ${s.ctaWide}`}>
+            <Icon name="telegram" size={20} />
+            {t.ui.writeTelegram}
           </a>
         </div>
       </div>

@@ -5,7 +5,7 @@ type Props = { label: string; size?: "md" | "lg"; onClick?: (e: React.MouseEvent
 /** "{ Nazar / Yaremiiy }" — JetBrains Mono, braces at weight 300. */
 export function Logo({ label, size = "md", onClick }: Props) {
   return (
-    <a href="#top" title={label} className={`${s.logo} ${size === "lg" ? s.lg : ""}`} onClick={onClick}>
+    <a href="/" title={label} className={`${s.logo} ${size === "lg" ? s.lg : ""}`} onClick={onClick}>
       <span aria-hidden="true" className={s.brace}>
         {"{"}
       </span>

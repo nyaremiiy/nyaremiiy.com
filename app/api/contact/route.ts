@@ -26,11 +26,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
-  // Honeypot: real people never fill the hidden "website" field. Pretend success for bots.
-  if (typeof body.website === "string" && body.website.trim() !== "") {
-    return NextResponse.json({ ok: true });
-  }
-
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "local";
   if (rateLimited(ip)) {
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
@@ -45,7 +40,7 @@ export async function POST(request: Request) {
   try {
     await saveSubmission({
       ...payload,
-      locale: body.locale === "en" ? "en" : "uk",
+      source: typeof body.source === "string" ? body.source.slice(0, 100) : undefined,
       userAgent: request.headers.get("user-agent") ?? undefined,
     });
   } catch (err) {

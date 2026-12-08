@@ -7,7 +7,8 @@ import type { ContactPayload } from "./contact";
 export type Submission = ContactPayload & {
   id: string;
   createdAt: string;
-  locale: "uk" | "en";
+  /** Page the form was sent from. */
+  source?: string;
   userAgent?: string;
 };
 

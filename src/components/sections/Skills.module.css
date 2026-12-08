@@ -1,7 +1,11 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 16px;
+}
+
+.inner > :first-child {
+  margin-bottom: 24px;
 }
 
 .grid {

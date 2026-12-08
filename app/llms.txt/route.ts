@@ -1,90 +1,66 @@
 import { getDictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
-import { projects } from "@/src/data/projects";
+import { cases } from "@/src/data/cases";
 import { jobs } from "@/src/data/experience";
 import { certificateYears, verifyUrl } from "@/src/data/certificates";
-import { skillGroups } from "@/src/data/skills";
 import { abs } from "@/src/lib/seo";
+import { uniqueSkills } from "@/src/components/sections/Skills";
 
 export const dynamic = "force-static";
 
 /**
  * /llms.txt — a plain-Markdown summary for AI assistants and answer engines (GEO).
- * Built from the same i18n + data files as the page, so it never drifts from the site.
+ * Built from the same i18n + data files as the pages, so it never drifts from the site.
  */
 export function GET() {
-  const en = getDictionary("en");
-  const uk = getDictionary("uk");
-  const certs = certificateYears.flatMap((y) => y.items);
+  const t = getDictionary();
+  const h = t.home;
   const lines: string[] = [];
   const add = (...l: string[]) => lines.push(...l);
 
   add(
-    `# ${profile.name}`,
+    `# ${profile.name} — ${h.hero.title} ${h.hero.titleShine}`,
     "",
-    `Also known as: ${profile.alternateNames.join(", ")}. All of these names refer to the same person.`,
+    `Також: ${profile.alternateNames.join(", ")}. Це одна й та сама людина.`,
     "",
-    `> ${en.footer.tagline} ${en.hero.lead}`,
+    `> ${h.hero.lead}`,
     "",
-    `Ukrainian version / Українською: ${abs("/")} · English: ${abs("/en")}`,
-    `Status: ${en.hero.status}. ${en.hero.nowText}.`,
+    `Сайт: ${abs("/")} · CV: ${abs("/cv")} · Менторство: ${abs("/mentoring")}`,
     "",
-    "## Contact",
+    "## Контакти",
+    `- Telegram: ${profile.telegramHandle} (${profile.telegram}) — найшвидший спосіб`,
+    `- Телефон: ${profile.phoneDisplay}`,
     `- Email: ${profile.email}`,
-    `- Telegram: ${profile.telegramHandle} (${profile.telegram})`,
-    `- Phone: ${profile.phoneDisplay}`,
-    `- LinkedIn: ${profile.linkedin}`,
-    `- GitHub: ${profile.github}`,
-    `- Resume (PDF): ${abs(profile.resume)}`,
+    `- ${h.contact.reply}`,
     "",
-    "## About",
-    en.about.lead,
-    ...en.about.cards.map((c) => `- ${c.title}: ${c.text}`),
-    `- ${en.about.ai}`,
+    "## Послуги (ціни орієнтовні, «від»)",
+    ...h.services.items.map((s) => `- ${s.title} — ${s.price}. ${s.text}`),
     "",
-    "## Skills",
-    ...skillGroups.map((g) => `- ${en.skills.groups[g.id].title}: ${en.skills.groups[g.id].tags.join(", ")}`),
-    `- ${en.skills.spoken.title}: ${en.skills.spoken.items.map((l) => `${l.name} (${l.level})`).join(", ")}`,
+    `## ${h.process.title}`,
+    ...h.process.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.text}`),
     "",
-    "## Experience",
+    "## Роботи",
   );
+  for (const c of cases) {
+    const it = h.cases.items[c.id];
+    add(`### ${it.name} (${c.url})`, `- ${h.cases.task}: ${it.task}`, `- ${h.cases.done}: ${it.done}`, "");
+  }
+  add("## Часті питання", ...h.faq.items.map((f) => `- ${f.q} ${f.a}`), "", "## CV", t.about.lead, "", `Навички: ${uniqueSkills(t).join(", ")}.`, "");
   for (const j of jobs) {
-    const job = en.experience.jobs[j.id];
-    const meta = "meta" in job ? ` · ${job.meta}` : "";
+    const job = t.experience.jobs[j.id];
     const period = "period" in job ? ` · ${job.period}` : "";
-    add(`### ${job.role}, ${job.company}${period}${meta}`);
-    for (const g of job.groups) add(`- ${g.title}: ${g.items.join("; ")}`);
-    if ("project" in job && j.projectUrl) add(`- ${job.project.kicker}: ${job.project.name} (${j.projectUrl})`);
-    add(`- Stack: ${job.tags.join(", ")}`, "");
+    add(`- ${job.role}, ${job.company}${period}`);
   }
-
-  add("## Projects", en.projects.lead, "");
-  for (const p of projects) {
-    const it = en.projects.items[p.id];
-    add(`### ${it.name}`, `${it.kicker}. ${it.text}`, `- Website: ${p.url}`);
-    if (p.github) add(`- Source code: ${p.github}`);
-    add(`- Built: ${it.flow.join(" → ")}`, `- Features: ${it.features.join("; ")}`, `- Stack: ${it.tags.join(", ")}`, "");
+  add("", "Сертифікати SoftServe Academy:");
+  for (const c of certificateYears.flatMap((y) => y.items)) {
+    add(`- ${t.certificates.items[c.id].title}, ${t.certificates.items[c.id].date}. Перевірка: ${verifyUrl(c)}`);
   }
-
-  add("## Certificates (SoftServe Academy)", en.certificates.lead);
-  for (const c of certs) {
-    const it = en.certificates.items[c.id];
-    add(`- ${it.title} (${it.category}), ${it.date}, ${en.certificates.series} ${c.series} № ${c.number}/${c.year}. Verify: ${verifyUrl(c)}`);
-  }
-
   add(
     "",
-    "## Mentoring: programming lessons",
-    en.mentoring.lead,
-    ...en.mentoring.plans.map((p) => `- ${p.title}: ${p.price} ${p.per}. ${p.text}`),
-    `- ${en.mentoring.topicsTitle}: ${en.mentoring.topics.join(", ")}`,
-    `- ${en.mentoring.schedule}`,
-    `- Sign up: ${abs("/en#contact")} or ${profile.telegram}`,
-    "",
-    "## Українською (коротко)",
-    `${uk.hero.title} ${uk.hero.titleShine}. ${uk.hero.lead}`,
-    `${uk.mentoring.title}: ${uk.mentoring.plans.map((p) => `${p.title.toLowerCase()} ${p.price} ${p.per}`).join("; ")}.`,
-    `Контакти: ${profile.email}, Telegram ${profile.telegramHandle}, ${profile.phoneDisplay}.`,
+    `## ${t.mentoring.title}`,
+    t.mentoring.lead,
+    ...t.mentoring.plans.map((p) => `- ${p.title} — ${p.price}`),
+    `- ${t.mentoring.schedule}`,
     "",
   );
 

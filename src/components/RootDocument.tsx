@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { htmlLang, type Locale } from "@/src/i18n";
 import { fontVariables } from "@/src/lib/fonts";
 import "@/src/styles/globals.css";
 
@@ -9,9 +8,9 @@ import "@/src/styles/globals.css";
  */
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('nyaremiiy-theme');if(t==='dark'||t==='light'){d.setAttribute('data-theme',t)}}catch(e){}})();`;
 
-export function RootDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang={htmlLang[locale]} data-theme="dark" className={fontVariables} suppressHydrationWarning>
+    <html lang="uk" data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

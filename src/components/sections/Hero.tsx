@@ -1,13 +1,17 @@
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/src/i18n";
-import { Icon } from "../Icon";
-import { Blobs, IconTile, Tags, ui, cx } from "../ui";
+import { profile } from "@/src/data/profile";
+import { Icon, type IconName } from "../Icon";
+import { Blobs, IconTile, ui, cx } from "../ui";
 import s from "./Hero.module.css";
 
+const pointIcons: IconName[] = ["code", "bot", "spark"];
+const bobs = ["", "d1", "d2"];
+
 export function Hero({ t }: { t: Dictionary }) {
-  const h = t.hero;
+  const h = t.home.hero;
   return (
-    <div id="top" className={cx(ui.section, s.top)} style={{ "--min-h": "860px" } as CSSProperties}>
+    <div className={cx(ui.section, s.top)} style={{ "--min-h": "760px" } as CSSProperties}>
       <Blobs />
       <main id="main" className={s.main}>
         <div className={s.copy}>
@@ -15,45 +19,33 @@ export function Hero({ t }: { t: Dictionary }) {
             <span className={cx("pulse", s.dot)} />
             {h.status}
           </div>
-          <div className={s.greeting}>
-            <span className={s.slashes}>//</span> {h.greeting}
-          </div>
           <h1 className={s.h1}>
-            {h.title}
-            <br />
-            <span className="shine">{h.titleShine}</span>
+            {h.title} <span className={cx("shine", s.shine)}>{h.titleShine}</span>
           </h1>
           <p className={s.lead}>{h.lead}</p>
           <div className={s.ctas}>
-            <a href="#projects" className={cx(ui.btn, s.ctaPrimary)}>
-              {h.ctaProjects}
-              <Icon name="arrowRight" size={18} />
+            <a href={profile.telegram} target="_blank" rel="noopener noreferrer" className={cx(ui.btn, s.ctaPrimary)}>
+              <Icon name="telegram" size={20} />
+              {h.ctaTelegram}
             </a>
-            <a href="#contact" className={cx("glass", ui.btn, ui.btnGlass)}>
-              {h.ctaContact}
+            <a href="#work" className={cx("glass", ui.btn, ui.btnGlass)}>
+              {h.ctaWork}
+              <Icon name="arrowRight" size={18} />
             </a>
           </div>
         </div>
 
-        <div className={s.cards}>
-          <div className={cx("glass bob", s.card, s.cardWide)}>
-            <div className={s.stackHead}>
-              <IconTile icon="code" />
-              <div className={s.stackTitle}>{h.stackTitle}</div>
-            </div>
-            <Tags items={h.stack} />
-          </div>
-          <div className={cx("glass bob d1", s.card)}>
-            <IconTile icon="briefcase" />
-            <div className={s.cardTitle}>{h.nowTitle}</div>
-            <div className={s.cardText}>{h.nowText}</div>
-          </div>
-          <div className={cx("glass bob d2", s.card)}>
-            <IconTile icon="users" />
-            <div className={s.cardTitle}>{h.mentorTitle}</div>
-            <div className={s.cardText}>{h.mentorText}</div>
-          </div>
-        </div>
+        <ul className={s.cards}>
+          {h.points.map((p, i) => (
+            <li key={p.title} className={cx("glass bob", bobs[i], s.card)}>
+              <IconTile icon={pointIcons[i]} />
+              <div>
+                <div className={s.cardTitle}>{p.title}</div>
+                <div className={s.cardText}>{p.text}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </main>
     </div>
   );
