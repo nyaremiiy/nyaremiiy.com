@@ -6,7 +6,7 @@ import s from "./Testimonials.module.css";
  * Turn the whole block on/off. While there are no real reviews yet, set this to
  * `false` and the section (and its menu-less anchor) disappears from the page.
  */
-export const SHOW_TESTIMONIALS = true;
+export const SHOW_TESTIMONIALS = false;
 
 const isPlaceholder = (text: string) => /^\[.*\]$/.test(text);
 
