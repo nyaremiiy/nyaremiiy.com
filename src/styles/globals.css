@@ -144,53 +144,27 @@ svg {
 /* ==========================================================================
    Shared visual primitives (classes from the design's <style> block)
    ========================================================================== */
+/* Glass cards: no backdrop-filter. Blurring what is behind dozens of cards had to be
+   redone on every scrolled frame and made scrolling stutter on desktop. The page
+   background behind them is already soft, so a translucent fill looks the same.
+   Only the sticky header and the mobile menu keep a real backdrop blur. */
 .glass {
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+  background-clip: padding-box;
 }
 
 .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
   pointer-events: none;
-  animation: float 16s ease-in-out infinite;
-  /* rasterise the blur once and move it on the GPU instead of repainting every frame */
-  will-change: transform;
+  /* A soft radial mask instead of filter: blur(90px). Same glow, but painted once:
+     the blur filter over ~25 huge discs (plus their float animation) was the main
+     cause of laggy scrolling. The discs are static now. */
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 100%);
 }
 
-/* Phones: blur(90px) over ~30 large discs is the single biggest rendering cost on
-   slow devices. A solid disc with a soft radial mask gives the same glow for a
-   fraction of the work. Desktop keeps the exact design filter. */
-@media (max-width: 767px) {
-  .blob {
-    filter: none;
-    -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.7) 45%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.7) 45%, transparent 100%);
-  }
-}
-
-.blob.b2 {
-  animation-duration: 20s;
-  animation-delay: -6s;
-}
-
-.blob.b3 {
-  animation-duration: 24s;
-  animation-delay: -12s;
-}
-
-.bob {
-  animation: bob 7s ease-in-out infinite;
-}
-
-.bob.d1 {
-  animation-delay: -2s;
-}
-
-.bob.d2 {
-  animation-delay: -4s;
-}
+/* .bob (floating cards) is intentionally static now: moving a large card forces the
+   browser to repaint it and everything around it on every frame. */
 
 .shine {
   background: var(--shine);

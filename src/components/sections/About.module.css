@@ -23,7 +23,9 @@
   inset: 40px -10px -10px 40px;
   border-radius: 40px;
   background: var(--grad);
-  filter: blur(40px);
+  /* soft edge without a live blur filter */
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
   opacity: 0.45;
 }
 
