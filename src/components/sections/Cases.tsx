@@ -5,11 +5,6 @@ import { Icon } from "../Icon";
 import { Section, SectionHead, cx, ui } from "../ui";
 import s from "./Cases.module.css";
 
-/** Text in [SQUARE BRACKETS] is a placeholder to be filled in; it is shown highlighted. */
-function Fill({ text }: { text: string }) {
-  return /^\[.*\]$/.test(text) ? <mark className={s.placeholder}>{text}</mark> : <>{text}</>;
-}
-
 export function Cases({ t, num }: { t: Dictionary; num: string }) {
   const c = t.home.cases;
   return (
@@ -18,6 +13,8 @@ export function Cases({ t, num }: { t: Dictionary; num: string }) {
       <div className={s.list}>
         {cases.map((cs) => {
           const it = c.items[cs.id];
+          // optional: add "result" to a case in uk.json once there is a real, checkable outcome
+          const result = (it as { result?: string }).result;
           return (
             <article key={cs.id} className={cx("glass", s.card)} data-reveal aria-labelledby={`case-${cs.id}`}>
               <div className={cx(s.frame, cs.mobile && s.frameMobile)}>
@@ -52,12 +49,12 @@ export function Cases({ t, num }: { t: Dictionary; num: string }) {
                     <dt>{c.done}</dt>
                     <dd>{it.done}</dd>
                   </div>
-                  <div className={s.fact}>
-                    <dt>{c.result}</dt>
-                    <dd>
-                      <Fill text={it.result} />
-                    </dd>
-                  </div>
+                  {result && (
+                    <div className={s.fact}>
+                      <dt>{c.result}</dt>
+                      <dd>{result}</dd>
+                    </div>
+                  )}
                 </dl>
                 <div className={s.actions}>
                   <a href={cs.url} className={cx(ui.btn, ui.btnGrad, s.btn)} target="_blank" rel="noopener noreferrer">

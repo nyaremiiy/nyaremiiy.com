@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./Icon";
 import s from "./Toast.module.css";
 
 export type ToastData = { kind: "success" | "error"; title: string; text: string };
 
+const noop = () => () => {};
+
 type Props = { toast: ToastData | null; onClose: () => void; closeLabel: string; duration?: number };
 
 /** Pop-up notification, bottom-right (bottom-center on phones). Announced to screen readers. */
 export function Toast({ toast, onClose, closeLabel, duration = 6000 }: Props) {
   // render into <body> so no section's stacking context can cover it
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
 
   useEffect(() => {
     if (!toast) return;

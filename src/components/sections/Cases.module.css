@@ -120,16 +120,6 @@
   line-height: 1.55;
 }
 
-.placeholder {
-  padding: 1px 8px;
-  border-radius: 8px;
-  border: 1px dashed var(--muted);
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;

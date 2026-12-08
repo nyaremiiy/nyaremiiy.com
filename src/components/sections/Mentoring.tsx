@@ -19,7 +19,7 @@ export function Mentoring({ t }: { t: Dictionary }) {
         <div className={s.copy}>
           <div className={cx("glass", s.label)}>
             <span className={s.labelStrong}>01</span>
-            <span aria-hidden="true">//</span>
+            <span aria-hidden="true">{"//"}</span>
             <span className={s.labelText}>{m.label}</span>
           </div>
           <h1 id="mentoring-title" className={s.h2}>

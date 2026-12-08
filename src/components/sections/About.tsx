@@ -24,7 +24,6 @@ export function About({ t }: { t: Dictionary }) {
                 srcSet={profile.resumePreview.densities.map(([w, d]) => `${profile.resumePreview.src(w)} ${d}x`).join(", ")}
               />
               {/* phones: width varies with the screen → pick by width */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={profile.resumePreview.src(700)}
                 srcSet={profile.resumePreview.densities.map(([w]) => `${profile.resumePreview.src(w)} ${w}w`).join(", ")}

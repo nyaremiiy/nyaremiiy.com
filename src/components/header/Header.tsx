@@ -41,10 +41,11 @@ export function Header({ t }: Props) {
       }
     };
     document.addEventListener("keydown", onKey);
+    const btn = openBtn.current;
     return () => {
       document.body.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
-      openBtn.current?.focus({ preventScroll: true });
+      btn?.focus({ preventScroll: true });
     };
   }, [menuOpen]);
 

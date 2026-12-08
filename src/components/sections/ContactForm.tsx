@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import type { Dictionary } from "@/src/i18n";
 import { normalize, validateContact, type ContactErrors, type ContactField } from "@/src/lib/contact";
 import { Icon } from "../Icon";
@@ -18,12 +18,12 @@ export function ContactForm({ f }: Props) {
   const [toast, setToast] = useState<ToastData | null>(null);
   const closeToast = useCallback(() => setToast(null), []);
 
-  const read = () => normalize(Object.fromEntries(new FormData(formRef.current!)));
+  const read = (form: HTMLFormElement) => normalize(Object.fromEntries(new FormData(form)));
 
   // once a field has been flagged, re-validate as the user fixes it
-  const revalidate = () => {
-    if (Object.keys(errors).length === 0) return;
-    const next = validateContact(read());
+  const revalidate = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (Object.keys(errors).length === 0 || !e.currentTarget.form) return;
+    const next = validateContact(read(e.currentTarget.form));
     setErrors((prev) => {
       const kept: ContactErrors = {};
       for (const k of order) if (prev[k] && next[k]) kept[k] = next[k];
@@ -31,10 +31,10 @@ export function ContactForm({ f }: Props) {
     });
   };
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending) return;
-    const data = read();
+    const data = read(e.currentTarget);
     const found = validateContact(data);
     setErrors(found);
     const first = order.find((k) => found[k]);

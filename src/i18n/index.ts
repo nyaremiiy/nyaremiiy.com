@@ -4,7 +4,7 @@ import uk from "./uk.json";
 export type Locale = "uk";
 export type Dictionary = typeof uk;
 
-export function getDictionary(_locale: Locale = "uk"): Dictionary {
+export function getDictionary(): Dictionary {
   return uk;
 }
 

@@ -47,7 +47,7 @@ export function SectionLabel({ num, text, className }: { num: string; text: stri
   return (
     <div className={cx("glass", s.label, className)}>
       <span className={s.labelNum}>{num}</span>
-      <span aria-hidden="true">//</span>
+      <span aria-hidden="true">{"//"}</span>
       <span className={s.labelText}>{text}</span>
     </div>
   );
