@@ -33,7 +33,7 @@ export function GET() {
     `- Email: ${profile.email}`,
     `- ${h.contact.reply}`,
     "",
-    "## Послуги (ціни орієнтовні, «від»)",
+    "## Послуги (ціни договірні, орієнтовні «від»)",
     ...h.services.items.map((s) => `- ${s.title} — ${s.price}. ${s.text}`),
     "",
     `## ${h.process.title}`,
