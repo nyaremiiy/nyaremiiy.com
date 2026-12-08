@@ -43,6 +43,16 @@ function person() {
   };
 }
 
+/** Home › page, for /cv and /mentoring (shown as a path instead of a raw URL in results). */
+const breadcrumbs = (path: string, name: string) => ({
+  "@type": "BreadcrumbList",
+  "@id": abs(`${path}#breadcrumbs`),
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: profile.name, item: abs("/") },
+    { "@type": "ListItem", position: 2, name, item: abs(path) },
+  ],
+});
+
 const website = () => ({
   "@type": "WebSite",
   "@id": websiteId,
@@ -66,6 +76,11 @@ export function buildHomeJsonLd() {
     email: profile.email,
     telephone: profile.phone,
     areaServed: { "@type": "Country", name: "Україна" },
+    address: { "@type": "PostalAddress", addressCountry: "UA" },
+    // lowest one-off project price (monthly support is not a project price)
+    priceRange: `від ${Math.min(...sv.items.filter((it) => !it.price.includes("/міс")).map((it) => priceNumber(it.price) ?? Infinity)).toLocaleString("uk-UA")} грн`,
+    currenciesAccepted: "UAH",
+    knowsLanguage: ["uk", "en"],
     founder: { "@id": personId },
     sameAs: [profile.telegram, profile.linkedin, profile.github],
     hasOfferCatalog: {
@@ -103,7 +118,7 @@ export function buildHomeJsonLd() {
   };
   return {
     "@context": "https://schema.org",
-    "@graph": [website(), { "@type": "WebPage", "@id": abs("/#page"), url: abs("/"), name: t.meta.title, isPartOf: { "@id": websiteId }, about: { "@id": businessId } }, business, person(), ...work, faq],
+    "@graph": [website(), { "@type": "WebPage", "@id": abs("/#page"), url: abs("/"), name: t.meta.title, description: t.meta.description, inLanguage: "uk-UA", isPartOf: { "@id": websiteId }, about: { "@id": businessId } }, business, person(), ...work, faq],
   };
 }
 
@@ -121,9 +136,12 @@ export function buildCvJsonLd() {
         url: abs("/cv"),
         name: t.meta.cvTitle,
         description: t.meta.cvDescription,
+        inLanguage: "uk-UA",
         isPartOf: { "@id": websiteId },
+        breadcrumb: { "@id": abs("/cv#breadcrumbs") },
         mainEntity: { "@id": personId },
       },
+      breadcrumbs("/cv", t.nav.cv),
       {
         ...person(),
         hasCredential: certs.map((c) => ({
@@ -166,6 +184,18 @@ export function buildMentoringJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       website(),
+      {
+        "@type": "WebPage",
+        "@id": abs("/mentoring#page"),
+        url: abs("/mentoring"),
+        name: t.meta.mentoringTitle,
+        description: t.meta.mentoringDescription,
+        inLanguage: "uk-UA",
+        isPartOf: { "@id": websiteId },
+        breadcrumb: { "@id": abs("/mentoring#breadcrumbs") },
+        mainEntity: { "@id": abs("/mentoring#service") },
+      },
+      breadcrumbs("/mentoring", t.nav.mentoring),
       {
         "@type": "Service",
         "@id": abs("/mentoring#service"),

@@ -32,7 +32,9 @@ export function About({ t }: { t: Dictionary }) {
                 width={profile.resumePreview.size[0]}
                 height={profile.resumePreview.size[1]}
                 alt={a.resume.previewAlt}
-                loading="lazy"
+                // the LCP element on /cv: load it right away, ahead of other requests
+                loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 className={s.page}
               />

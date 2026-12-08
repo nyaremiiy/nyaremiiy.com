@@ -10,7 +10,13 @@ export function buildPageMetadata({ path, title, description, type = "website" }
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      // one language only: still declare it so search engines don't guess the locale
+      languages: { "uk-UA": path, "x-default": path },
+      // plain-Markdown site summary for AI assistants (GEO)
+      types: { "text/plain": "/llms.txt" },
+    },
     openGraph: {
       type,
       url: path,
