@@ -11,7 +11,7 @@ const bobs = ["", "d1", "d2"];
 export function Hero({ t }: { t: Dictionary }) {
   const h = t.home.hero;
   return (
-    <div className={cx(ui.section, s.top)} style={{ "--min-h": "760px" } as CSSProperties}>
+    <div className={ui.section} style={{ "--min-h": "760px" } as CSSProperties}>
       <Blobs />
       <main id="main" className={s.main}>
         <div className={s.copy}>

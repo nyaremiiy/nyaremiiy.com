@@ -130,12 +130,6 @@
   color: var(--accent);
 }
 
-.hint {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--muted);
-}
 
 .spinner {
   width: 16px;

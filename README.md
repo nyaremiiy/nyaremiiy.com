@@ -81,13 +81,12 @@ SUBMISSIONS_FILE=./data/submissions.jsonl
 | Усі тексти, ціни послуг, FAQ | `src/i18n/uk.json` |
 | Кейси на головній | `src/data/cases.ts` |
 | Контакти та резюме | `src/data/profile.ts` |
-| Проєкти | `src/data/projects.ts` |
 | Досвід роботи | `src/data/experience.ts` |
 | Навички | `src/data/skills.ts` |
 | Сертифікати | `src/data/certificates.ts` |
 | Менторські плани | `src/data/mentoring.ts` |
 
-Зображення проєктів зберігаються у `public/images`, PDF-резюме — у `public/cv`. Після заміни PDF потрібно також оновити адаптивні прев’ю у `public/resume` та кількість сторінок у `src/data/profile.ts`.
+Скріншоти кейсів зберігаються у `public/images` (шлях і розмір — у `src/data/cases.ts`), PDF-резюме — у `public/cv`. Після заміни PDF потрібно також оновити адаптивні прев’ю у `public/resume` та кількість сторінок у `src/data/profile.ts`.
 
 ## Контактна форма
 
