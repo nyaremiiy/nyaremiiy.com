@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Сайти й автоматизація для бізнесу | Nazar Yaremiiy",
-    "description": "Розробляю сайти, лендинги, Telegram-ботів і AI-асистентів, які приводять заявки, та автоматизую обробку заявок у CRM і Telegram. Запуск від 7 днів і підтримка після запуску.",
+    "description": "Розробляю сайти, інтернет-магазини, лендинги, Telegram-ботів і AI-асистентів, які приводять заявки, та автоматизую обробку заявок у CRM і Telegram. Запуск від 7 днів і підтримка після запуску.",
     "ogLocale": "uk_UA",
     "ogAlt": "Nazar Yaremiiy · Сайти й автоматизація для бізнесу",
     "cvTitle": "CV · Nazar Yaremiiy, Software Engineer",
-    "cvDescription": "Досвід, навички, сертифікати SoftServe Academy і PDF-резюме Nazar Yaremiiy (Назар Яремій), Software Engineer: Next.js, React, Node.js, PHP, Python, Odoo ERP, DevOps.",
+    "cvDescription": "Досвід, навички, сертифікати SoftServe Academy і PDF-резюме Nazar Yaremiiy (Назар Яремій), Software Engineer: Next.js, React, Node.js, PostgreSQL, PHP, Python, Odoo ERP, DevOps.",
     "mentoringTitle": "Менторство з програмування · Nazar Yaremiiy",
     "mentoringDescription": "Заняття з програмування в групі та індивідуально: HTML, CSS, JavaScript, React, Next.js, Git і деплой. Групове заняття (90 хв) — 200 грн, індивідуальне — 300 грн.",
     "notFoundTitle": "Сторінку не знайдено · Nazar Yaremiiy"
@@ -87,7 +87,8 @@
           "Redux",
           "Redux Toolkit",
           "React Router",
-          "Next.js"
+          "Next.js",
+          "Astro"
         ]
       },
       "styling": {
@@ -106,6 +107,10 @@
           "Express.js",
           "PHP",
           "Python",
+          "REST API",
+          "Автентифікація і 2FA",
+          "Zod",
+          "Імпорт фідів (XML, Excel)",
           "Telegram-боти"
         ]
       },
@@ -113,6 +118,8 @@
         "title": "Бази даних",
         "tags": [
           "SQL",
+          "PostgreSQL",
+          "Drizzle ORM",
           "MySQL",
           "MariaDB",
           "MongoDB"
@@ -131,6 +138,8 @@
           "Windows Server",
           "Docker",
           "Nginx",
+          "systemd",
+          "Резервні копії БД",
           "HTTPS / SSL",
           "Деплой і домени"
         ]
@@ -143,6 +152,8 @@
           "pnpm",
           "Yarn",
           "Postman",
+          "Playwright",
+          "Монорепо (pnpm workspaces)",
           "Gulp"
         ]
       },
@@ -418,7 +429,7 @@
     "pricesTitle": "Ціни"
   },
   "footer": {
-    "tagline": "Сайти, Telegram-боти, AI-асистенти й автоматизація для бізнесу. Від ідеї до запуску й підтримки.",
+    "tagline": "Сайти, інтернет-магазини, Telegram-боти, AI-асистенти й автоматизація для бізнесу. Від ідеї до запуску й підтримки.",
     "status": "Приймаю нові проєкти",
     "emailMe": "Написати в Telegram",
     "cv": "Резюме",
@@ -434,7 +445,7 @@
       "status": "Приймаю нові проєкти",
       "title": "Сайти й автоматизація",
       "titleShine": "для бізнесу",
-      "lead": "Розробляю сайти, Telegram-боти та AI-асистентів, які приводять заявки. Запуск від 7 днів і підтримка після запуску.",
+      "lead": "Розробляю сайти, інтернет-магазини, Telegram-боти та AI-асистентів, які приводять заявки. Запуск від 7 днів і підтримка після запуску.",
       "ctaTelegram": "Написати в Telegram",
       "ctaWork": "Подивитися роботи",
       "points": [
@@ -467,6 +478,11 @@
           "title": "Сайт компанії",
           "text": "Кілька сторінок, каталог, калькулятор, форма заявки, кілька мов.",
           "price": "від 12 000 грн"
+        },
+        {
+          "title": "Інтернет-магазин",
+          "text": "Каталог товарів, пошук і фільтри, кошик, оформлення замовлення, адмінпанель, імпорт товарів від постачальника.",
+          "price": "від 20 000 грн"
         },
         {
           "title": "Telegram-бот / AI-асистент",

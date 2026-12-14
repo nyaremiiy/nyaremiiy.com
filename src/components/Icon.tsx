@@ -68,6 +68,13 @@ const paths = {
       <rect x="13" y="13" width="7" height="7" rx="2" />
     </>
   ),
+  cart: (
+    <>
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="7" />

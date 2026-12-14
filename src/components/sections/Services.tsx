@@ -4,7 +4,7 @@ import { IconTile, Section, SectionHead, cx } from "../ui";
 import s from "./Services.module.css";
 
 /** Icon per service card, same order as i18n `home.services.items`. */
-const icons: IconName[] = ["pen", "grid", "bot", "spark", "server"];
+const icons: IconName[] = ["pen", "grid", "cart", "bot", "spark", "server"];
 
 export function Services({ t, num }: { t: Dictionary; num: string }) {
   const sv = t.home.services;
