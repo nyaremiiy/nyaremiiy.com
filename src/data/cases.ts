@@ -36,6 +36,13 @@ export const cases: CaseStudy[] = [
     imageSize: [2500, 1351],
   },
   {
+    id: "rematools",
+    url: "https://rematools.com.ua/",
+    address: "rematools.com.ua",
+    image: "/images/rematools.webp",
+    imageSize: [2500, 1345],
+  },
+  {
     id: "bakery",
     url: "https://nyaremiiy.github.io/shop-bakery/",
     address: "nyaremiiy.github.io/shop-bakery",
