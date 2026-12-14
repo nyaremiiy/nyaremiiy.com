@@ -43,6 +43,13 @@ export const cases: CaseStudy[] = [
     imageSize: [2500, 1345],
   },
   {
+    id: "moyamolytva",
+    url: "https://moyamolytva.online/",
+    address: "moyamolytva.online",
+    image: "/images/moyamolytva.webp",
+    imageSize: [2500, 1242],
+  },
+  {
     id: "bakery",
     url: "https://nyaremiiy.github.io/shop-bakery/",
     address: "nyaremiiy.github.io/shop-bakery",
