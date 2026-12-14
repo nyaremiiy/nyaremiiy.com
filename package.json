@@ -14,13 +14,13 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@types/node": "^24.10.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
     "playwright": "^1.56.1",
-    "typescript": "^5.9.3"
+    "typescript": "~6.0.3"
   },
   "browserslist": [
     "chrome >= 111",
