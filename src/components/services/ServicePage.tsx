@@ -1,7 +1,6 @@
 import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
 import {
-  DEFAULT_PRICE,
   categoryPath,
   getCategory,
   landingPath,
@@ -12,11 +11,15 @@ import {
   type ServicePageData,
 } from "@/src/data/services";
 import type { Crumb } from "@/src/lib/seo";
+import { cases } from "@/src/data/cases";
+import { NEGOTIABLE, formatPrice } from "@/src/data/prices";
+import { localityPage, locationPath } from "@/src/data/locations";
 import { Icon } from "../Icon";
 import { Section, SectionHead, cx, ui } from "../ui";
 import { Contact } from "../sections/Contact";
 import { Faq } from "../sections/Faq";
 import { Breadcrumbs } from "./Breadcrumbs";
+import { CategoryArt } from "./CategoryArt";
 import { CategoryCard } from "./CategoryCard";
 import { CategoryNav } from "./CategoryNav";
 import s from "./ServicePage.module.css";
@@ -38,8 +41,9 @@ type Props = {
 export function ServicePage({ t, page, category, trail, service }: Props) {
   const sp = t.servicesPage;
   const isLanding = page !== category;
+  const onsite = page.formats.includes("onsite");
   const popular = landingsOf(category.slug).filter((l) => l.slug !== page.slug);
-  const prices = page.prices.length ? page.prices : [{ title: page.title, price: DEFAULT_PRICE, service }];
+  const prices = page.prices.length ? page.prices : [{ title: page.title, price: NEGOTIABLE, service }];
   const related = page.related.map(getCategory).filter((c): c is Category => !!c && c.slug !== page.slug);
   const prefill = { "data-prefill-category": category.slug, "data-prefill-service": service ?? "" };
   let n = 0;
@@ -48,6 +52,7 @@ export function ServicePage({ t, page, category, trail, service }: Props) {
   return (
     <>
       <Section id="service" minHeight={0} innerClassName={s.heroInner} labelledBy="service-title">
+        <div className={s.heroRow}>
         <main id="main" className={s.hero}>
           <Breadcrumbs home={sp.home} trail={trail} />
           <div className={cx("glass", s.kicker)}>
@@ -67,7 +72,13 @@ export function ServicePage({ t, page, category, trail, service }: Props) {
             ))}
           </ul>
           <div className={s.ctas}>
-            <a href={profile.telegram} target="_blank" rel="noopener noreferrer" className={cx(ui.btn, ui.btnGrad)}>
+            {onsite && (
+              <a href={`tel:${profile.phone}`} className={cx(ui.btn, ui.btnGrad)}>
+                <Icon name="phone" size={20} />
+                {sp.call}
+              </a>
+            )}
+            <a href={profile.telegram} target="_blank" rel="noopener noreferrer" className={cx(ui.btn, onsite ? cx("glass", ui.btnGlass) : ui.btnGrad)}>
               <Icon name="telegram" size={20} />
               {sp.telegram}
             </a>
@@ -77,6 +88,10 @@ export function ServicePage({ t, page, category, trail, service }: Props) {
             </a>
           </div>
         </main>
+        <div className={cx("glass", s.artFrame)} data-reveal="scale">
+          <CategoryArt slug={category.slug} />
+        </div>
+        </div>
         <CategoryNav label={sp.nav} current={category.slug} />
       </Section>
 
@@ -160,7 +175,7 @@ export function ServicePage({ t, page, category, trail, service }: Props) {
                 </h4>
                 <ul className={s.areaList}>
                   {serviceArea.localities.map((l) => (
-                    <li key={l}>{l}</li>
+                    <li key={l}>{localityPage[l] ? <a href={locationPath(localityPage[l])}>{l}</a> : l}</li>
                   ))}
                 </ul>
                 <p className={s.areaNote}>{serviceArea.schedule}</p>
@@ -174,7 +189,7 @@ export function ServicePage({ t, page, category, trail, service }: Props) {
               {prices.map((p) => (
                 <li key={p.title} className={s.priceRow}>
                   <span className={s.priceTitle}>{p.title}</span>
-                  <span className={s.priceValue}>{p.price}</span>
+                  <span className={s.priceValue}>{formatPrice(p.price)}</span>
                   <a
                     href="#contact"
                     className={s.discuss}
@@ -192,6 +207,32 @@ export function ServicePage({ t, page, category, trail, service }: Props) {
           </article>
         </div>
       </Section>
+
+      {page.cases && page.cases.length > 0 && (
+        <Section id="cases" minHeight={0} innerClassName={s.inner} labelledBy="cases-title">
+          <SectionHead num={num()} label={t.home.cases.label} title={sp.cases} titleId="cases-title" lead={sp.casesLead} />
+          <ul className={s.related} data-reveal-stagger>
+            {cases
+              .filter((c) => page.cases?.includes(c.id))
+              .map((c) => {
+                const it = t.home.cases.items[c.id];
+                return (
+                  <li key={c.id}>
+                    <a href={c.url} target="_blank" rel="noopener noreferrer" className={cx("glass", s.card, s.linkCard)}>
+                      <span className={s.caseKicker}>{it.kicker}</span>
+                      <span className={s.cardTitle}>{it.name}</span>
+                      <span className={s.cardText}>{it.task}</span>
+                      <span className={s.back}>
+                        {c.address}
+                        <Icon name="external" size={16} />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+          </ul>
+        </Section>
+      )}
 
       <Faq t={t} num={num()} items={page.faq} title={sp.faq} />
 

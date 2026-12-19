@@ -5,7 +5,9 @@ import { jobs } from "@/src/data/experience";
 import { certificateYears, verifyUrl } from "@/src/data/certificates";
 import { skillGroups } from "@/src/data/skills";
 import { mentoringPlans } from "@/src/data/mentoring";
-import { categories, categoryPath, serviceArea, DEFAULT_PRICE, type FormatId, type ServicePageData } from "@/src/data/services";
+import { locations, locationPath, type Location } from "@/src/data/locations";
+import { categories, categoryPath, serviceArea, type FormatId, type ServicePageData } from "@/src/data/services";
+import { isNegotiable, priceSpecification, prices, type PriceId } from "@/src/data/prices";
 
 /** Absolute URL for a path on this site. */
 export const abs = (path: string) => new URL(path, siteUrl).toString();
@@ -20,8 +22,6 @@ export function allSkills() {
   return [...new Set(skillGroups.flatMap((g) => t.skills.groups[g.id].tags))];
 }
 
-/** "від 8 000 грн" → 8000 */
-const priceNumber = (text: string) => Number(text.replace(/[^\d]/g, "")) || undefined;
 
 function person() {
   const t = getDictionary();
@@ -32,7 +32,7 @@ function person() {
     alternateName: profile.alternateNames,
     givenName: "Nazar",
     familyName: "Yaremiiy",
-    jobTitle: "Software Engineer",
+    jobTitle: ["Software Engineer", "Інженер-програміст"],
     description: t.footer.tagline,
     url: abs("/cv"),
     email: `mailto:${profile.email}`,
@@ -98,7 +98,9 @@ export function buildHomeJsonLd() {
     areaServed: areaServed(),
     address: { "@type": "PostalAddress", addressRegion: "Львівська область", addressCountry: "UA" },
     // lowest one-off project price (monthly support is not a project price)
-    priceRange: `від ${Math.min(...sv.items.filter((it) => !it.price.includes("/міс")).map((it) => priceNumber(it.price) ?? Infinity)).toLocaleString("uk-UA")} грн`,
+    priceRange: `від ${Math.min(
+      ...Object.values(prices).map((p) => ("period" in p && p.period === "month" ? Infinity : p.amount)),
+    ).toLocaleString("uk-UA")} грн`,
     currenciesAccepted: "UAH",
     knowsLanguage: ["uk", "en"],
     founder: { "@id": personId },
@@ -110,12 +112,7 @@ export function buildHomeJsonLd() {
         ...sv.items.map((it) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: it.title, description: it.text, provider: { "@id": businessId } },
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: priceNumber(it.price),
-          priceCurrency: "UAH",
-          ...(it.price.includes("/міс") ? { unitText: "MONTH" } : {}),
-        },
+        priceSpecification: priceSpecification(prices[it.priceId as PriceId]),
       })),
         // every direction, linked to its own page
         ...categories.map((c) => ({
@@ -250,7 +247,7 @@ function personWithServices() {
 }
 
 function serviceNode(page: ServicePageData, path: string, category?: string) {
-  const priced = page.prices.filter((p) => p.price !== DEFAULT_PRICE);
+  const priced = page.prices.filter((p) => !isNegotiable(p.price));
   return {
     "@type": "Service",
     "@id": abs(`${path}#service`),
@@ -272,12 +269,7 @@ function serviceNode(page: ServicePageData, path: string, category?: string) {
           offers: priced.map((p) => ({
             "@type": "Offer",
             name: p.title,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: priceNumber(p.price),
-              priceCurrency: "UAH",
-              ...(p.price.includes("/міс") ? { unitText: "MONTH" } : {}),
-            },
+            priceSpecification: priceSpecification(p.price),
           })),
         }
       : {}),
@@ -341,6 +333,88 @@ export function buildServicesIndexJsonLd() {
         },
       },
       breadcrumbs(path, t.nav.services),
+      personWithServices(),
+    ],
+  };
+}
+
+/** /locations/<slug>: on-site services for a group of nearby towns. */
+export function buildLocationJsonLd(loc: Location) {
+  const t = getDictionary();
+  const path = locationPath(loc.slug);
+  const offered = loc.services.map((x) => categories.find((c) => c.slug === x.category)).filter((c) => !!c);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      website(),
+      {
+        "@type": "WebPage",
+        "@id": abs(`${path}#page`),
+        url: abs(path),
+        name: loc.metaTitle,
+        description: loc.metaDescription,
+        inLanguage: "uk-UA",
+        isPartOf: { "@id": websiteId },
+        breadcrumb: { "@id": abs(`${path}#breadcrumbs`) },
+        mainEntity: { "@id": abs(`${path}#service`) },
+      },
+      crumbList(path, [
+        { name: t.nav.locations, path: "/locations" },
+        { name: loc.name, path },
+      ]),
+      {
+        "@type": "Service",
+        "@id": abs(`${path}#service`),
+        name: `${loc.h1} ${loc.h1Shine}`,
+        description: loc.metaDescription,
+        url: abs(path),
+        provider: { "@id": personId },
+        areaServed: [
+          ...loc.cities.map((name) => ({ "@type": "City", name })),
+          ...(loc.slug === "novoyavorivsk" ? [{ "@type": "AdministrativeArea", name: "Яворівський район, Львівська область" }] : []),
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: loc.name,
+          itemListElement: offered.map((c) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", "@id": abs(`${categoryPath(c.slug)}#service`), name: c.title, url: abs(categoryPath(c.slug)) },
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": abs(`${path}#faq`),
+        mainEntity: loc.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      personWithServices(),
+    ],
+  };
+}
+
+/** /locations: where I work on site. */
+export function buildLocationsIndexJsonLd() {
+  const t = getDictionary();
+  const path = "/locations";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      website(),
+      {
+        "@type": "CollectionPage",
+        "@id": abs(`${path}#page`),
+        url: abs(path),
+        name: t.meta.locationsTitle,
+        description: t.meta.locationsDescription,
+        inLanguage: "uk-UA",
+        isPartOf: { "@id": websiteId },
+        breadcrumb: { "@id": abs(`${path}#breadcrumbs`) },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: locations.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: l.name, url: abs(locationPath(l.slug)) })),
+        },
+      },
+      breadcrumbs(path, t.nav.locations),
       personWithServices(),
     ],
   };

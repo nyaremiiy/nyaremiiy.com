@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
-import { DEFAULT_PRICE, categories, categoryPath, landingPath, landingsOf, workFormats } from "@/src/data/services";
+import { categories, categoryPath, landingPath, landingsOf, workFormats } from "@/src/data/services";
+import { NEGOTIABLE, formatPrice, isNegotiable } from "@/src/data/prices";
 import { Icon } from "../Icon";
 import { IconTile, Section, SectionHead, cx, ui } from "../ui";
 import { Contact } from "../sections/Contact";
@@ -29,6 +30,10 @@ export function ServicesIndex({ t }: { t: Dictionary }) {
               {sp.order}
               <Icon name="arrowRight" size={18} />
             </a>
+            <a href="/locations" className={cx("glass", ui.btn, ui.btnGlass)}>
+              <Icon name="pin" size={18} />
+              {t.nav.locations}
+            </a>
           </div>
         </main>
         <CategoryNav label={sp.nav} anchors />
@@ -38,7 +43,7 @@ export function ServicesIndex({ t }: { t: Dictionary }) {
         <SectionHead num="01" label={sp.nav} title={sp.allCategories} titleId="directions-title" />
         <div className={s.blocks}>
           {categories.map((c, i) => {
-            const priced = c.prices.find((p) => p.price !== DEFAULT_PRICE);
+            const priced = c.prices.find((p) => !isNegotiable(p.price));
             const popular = landingsOf(c.slug);
             return (
               <article key={c.slug} id={c.slug} className={cx("glass", s.block)} data-reveal aria-labelledby={`${c.slug}-title`}>
@@ -59,7 +64,7 @@ export function ServicesIndex({ t }: { t: Dictionary }) {
                       </li>
                     ))}
                   </ul>
-                  <span className={s.blockPrice}>{priced ? priced.price : DEFAULT_PRICE}</span>
+                  <span className={s.blockPrice}>{formatPrice(priced ? priced.price : NEGOTIABLE)}</span>
                   <div className={s.blockLinks}>
                     <a href={categoryPath(c.slug)} className={s.back}>
                       {sp.more}

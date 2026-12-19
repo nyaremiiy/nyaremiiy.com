@@ -1,0 +1,57 @@
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ln {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  opacity: 0.6;
+}
+
+.sf {
+  fill: var(--chip);
+  stroke: none;
+}
+
+.ac {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.af {
+  stroke: none;
+}
+
+.dim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.08;
+}
+
+.led {
+  stroke: none;
+  animation: led 2.4s ease-in-out infinite;
+}
+
+@keyframes led {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led {
+    animation: none;
+  }
+}

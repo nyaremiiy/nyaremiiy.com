@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/src/i18n";
 import { categories, homeCardTargets } from "@/src/data/services";
+import { formatPrice, prices, type PriceId } from "@/src/data/prices";
 import { CategoryCard } from "../services/CategoryCard";
 import { Icon, type IconName } from "../Icon";
 import { IconTile, Section, SectionHead, cx } from "../ui";
@@ -28,7 +29,7 @@ export function Services({ t, num }: { t: Dictionary; num: string }) {
               </div>
               <p className={s.text}>{it.text}</p>
               <div className={s.foot}>
-                <span className={s.price}>{it.price}</span>
+                <span className={s.price}>{formatPrice(prices[it.priceId as PriceId])}</span>
                 <a
                   href="#contact"
                   className={s.discuss}

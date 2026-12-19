@@ -32,7 +32,7 @@ export default async function CategoryPage({ params }: Props) {
     { name: category.title, path },
   ];
   return (
-    <SiteShell jsonLd={buildServiceJsonLd(category, path, trail)}>
+    <SiteShell view={{ category: category.slug }} quickContact={category.formats.includes("onsite")} jsonLd={buildServiceJsonLd(category, path, trail)}>
       <ServicePage t={t} page={category} category={category} trail={trail} />
     </SiteShell>
   );

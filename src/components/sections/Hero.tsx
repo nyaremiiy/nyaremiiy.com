@@ -1,12 +1,15 @@
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
+import { categoryPath } from "@/src/data/services";
 import { Icon, type IconName } from "../Icon";
 import { Blobs, IconTile, ui, cx } from "../ui";
 import s from "./Hero.module.css";
 
 const pointIcons: IconName[] = ["code", "bot", "cpu"];
 const bobs = ["", "d1", "d2"];
+/** Where each hero card leads (same order as i18n `home.hero.points`). */
+const pointLinks = [categoryPath("web-development"), categoryPath("programming"), categoryPath("electronics")];
 
 export function Hero({ t }: { t: Dictionary }) {
   const h = t.home.hero;
@@ -37,12 +40,17 @@ export function Hero({ t }: { t: Dictionary }) {
 
         <ul className={s.cards}>
           {h.points.map((p, i) => (
-            <li key={p.title} className={cx("glass bob", bobs[i], s.card)}>
-              <IconTile icon={pointIcons[i]} />
-              <div>
-                <div className={s.cardTitle}>{p.title}</div>
-                <div className={s.cardText}>{p.text}</div>
-              </div>
+            <li key={p.title} className={cx("bob", bobs[i])}>
+              <a href={pointLinks[i]} className={cx("glass", s.card)}>
+                <IconTile icon={pointIcons[i]} className={s.cardIcon} />
+                <span className={s.cardBody}>
+                  <span className={s.cardTitle}>{p.title}</span>
+                  <span className={s.cardText}>{p.text}</span>
+                </span>
+                <span className={s.cardArrow} aria-hidden="true">
+                  <Icon name="arrowRight" size={18} />
+                </span>
+              </a>
             </li>
           ))}
         </ul>

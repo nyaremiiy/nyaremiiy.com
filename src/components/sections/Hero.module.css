@@ -86,6 +86,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -94,6 +95,46 @@
   background: var(--glass);
   padding: 20px 22px;
   box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  color: var(--ink);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow:
+    var(--shadow-lg),
+    0 14px 40px var(--glow);
+}
+
+.card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.cardIcon {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.card:hover .cardIcon,
+.card:focus-visible .cardIcon {
+  background: var(--grad);
+  color: #fff;
+  transform: rotate(-6deg);
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .cardTitle {
@@ -107,6 +148,43 @@
   color: var(--muted);
   margin-top: 4px;
   line-height: 1.5;
+}
+
+.cardArrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--chip);
+  color: var(--accent);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.card:hover .cardArrow,
+.card:focus-visible .cardArrow {
+  transform: translateX(4px);
+  background: var(--grad);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardIcon,
+  .cardArrow {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .cardIcon,
+  .card:hover .cardArrow {
+    transform: none;
+  }
 }
 
 .shine {
@@ -141,6 +219,11 @@
   .cards {
     flex-basis: 100%;
     gap: 10px;
+  }
+
+  .cardArrow {
+    width: 32px;
+    height: 32px;
   }
 
   .card {

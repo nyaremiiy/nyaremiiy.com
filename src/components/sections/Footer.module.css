@@ -84,7 +84,11 @@
 }
 
 .colNav {
-  flex: 0 1 160px;
+  flex: 0 1 200px;
+}
+
+.colTitleGap {
+  margin-top: 20px;
 }
 
 .colServices {

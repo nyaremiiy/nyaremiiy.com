@@ -7,12 +7,42 @@ section > .heroInner {
   gap: 40px;
 }
 
+.heroRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 48px;
+  align-items: center;
+}
+
+.artFrame {
+  position: relative;
+  padding: 18px;
+  border-radius: 32px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  box-shadow: var(--shadow-lg);
+}
+
+.artFrame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--grad-soft);
+  pointer-events: none;
+}
+
 .hero {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 22px;
   max-width: 860px;
+}
+
+.crumbs {
+  max-width: 100%;
+  min-width: 0;
 }
 
 .crumbs ol {
@@ -425,6 +455,17 @@ section > .inner {
   gap: 6px;
 }
 
+.areaList a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  text-underline-offset: 3px;
+}
+
+.areaList a:hover {
+  color: var(--accent);
+}
+
 .areaList li {
   padding: 6px 12px;
   border-radius: 999px;
@@ -611,6 +652,26 @@ section > .inner {
 
 /* ---------- responsive ---------- */
 @media (max-width: 1023px) {
+  .heroRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  /* the text comes first; the picture becomes a slim banner under it */
+  .heroRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .artFrame {
+    max-width: 440px;
+    padding: 12px;
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 1023px) {
   .aboutGrid,
   .block {
     grid-template-columns: minmax(0, 1fr);
@@ -618,6 +679,33 @@ section > .inner {
 }
 
 @media (max-width: 767px) {
+  /* one line whatever the font: otherwise the hero jumps when the mono font loads (CLS) */
+  .crumbs ol {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .crumbs li {
+    flex-shrink: 0;
+  }
+
+  /* every item but "Головна" may shorten with an ellipsis */
+  .crumbs li:not(:first-child) {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+
+  .crumbs li:not(:first-child)::before {
+    margin-right: 8px;
+  }
+
+  .crumbs li:not(:first-child) a {
+    display: inline;
+  }
+
   section > .heroInner {
     padding-top: calc(24px + var(--header-h));
     padding-bottom: 8px;
@@ -629,7 +717,10 @@ section > .inner {
   }
 
   .h1 {
-    font-size: clamp(32px, 9.5vw, 40px);
+    font-size: clamp(28px, 8vw, 40px);
+    /* long single words (e.g. «відеоспостереження») must not run off small screens */
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .lead {
@@ -693,4 +784,40 @@ section > .inner {
     font-size: 13px;
     padding: 7px 12px;
   }
+}
+
+/* ---------- link cards (local pages) and portfolio cases ---------- */
+.linkCard {
+  height: 100%;
+  box-sizing: border-box;
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.linkCard:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cardText {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.caseKicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.locLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
 }

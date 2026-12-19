@@ -2,6 +2,7 @@ import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
 import { navItems } from "@/src/lib/nav";
 import { categories, categoryPath } from "@/src/data/services";
+import { locationPath, locations } from "@/src/data/locations";
 import { Icon } from "../Icon";
 import { Logo } from "../Logo";
 import { Section, ui, cx } from "../ui";
@@ -81,7 +82,16 @@ export function Footer({ t }: { t: Dictionary }) {
           </nav>
 
           <nav aria-label="Навігація у футері" className={s.colNav}>
-            <h2 className={s.colTitle}>{f.navTitle}</h2>
+            <h2 className={s.colTitle}>{f.locationsTitle}</h2>
+            <a href="/locations" className={s.navLink}>
+              {t.nav.locations}
+            </a>
+            {locations.map((l) => (
+              <a key={l.slug} href={locationPath(l.slug)} className={s.navLink}>
+                {l.name}
+              </a>
+            ))}
+            <h2 className={cx(s.colTitle, s.colTitleGap)}>{f.navTitle}</h2>
             {navItems.map((n) => (
               <a key={n.id} href={n.href} className={s.navLink}>
                 {t.nav[n.id]}

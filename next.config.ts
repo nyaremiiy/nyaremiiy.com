@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { locationRedirects } from "./src/data/locations";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -11,7 +12,11 @@ const nextConfig: NextConfig = {
   },
   // the English version was removed: send old /en links to the home page
   async redirects() {
-    return [{ source: "/en/:path*", destination: "/", permanent: true }];
+    return [
+      { source: "/en/:path*", destination: "/", permanent: true },
+      // nearby towns share one local page (no doorway pages per town)
+      ...locationRedirects.map((r) => ({ source: `/locations/${r.from}`, destination: `/locations/${r.to}`, permanent: true })),
+    ];
   },
   async headers() {
     const week = "public, max-age=604800, stale-while-revalidate=2592000";

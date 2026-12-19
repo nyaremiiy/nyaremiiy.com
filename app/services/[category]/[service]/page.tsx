@@ -35,8 +35,8 @@ export default async function LandingPage({ params }: Props) {
     { name: landing.title, path },
   ];
   return (
-    <SiteShell jsonLd={buildServiceJsonLd(landing, path, trail, category.title)}>
-      <ServicePage t={t} page={landing} category={category} trail={trail} service={landing.title} />
+    <SiteShell view={{ category: category.slug, service: landing.slug }} quickContact={landing.formats.includes("onsite")} jsonLd={buildServiceJsonLd(landing, path, trail, category.title)}>
+      <ServicePage t={t} page={landing} category={category} trail={trail} service={landing.service} />
     </SiteShell>
   );
 }

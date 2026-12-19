@@ -29,9 +29,11 @@ type ContactProps = {
   lead?: string;
   defaultCategory?: string;
   defaultService?: string;
+  defaultFormat?: string;
+  defaultLocation?: string;
 };
 
-export function Contact({ t, num, title, lead, defaultCategory, defaultService }: ContactProps) {
+export function Contact({ t, num, title, lead, defaultCategory, defaultService, defaultFormat, defaultLocation }: ContactProps) {
   const c = t.home.contact;
   const links = contactLinks();
   return (
@@ -50,7 +52,12 @@ export function Contact({ t, num, title, lead, defaultCategory, defaultService }
           </p>
           <p className={s.area}>
             <Icon name="pin" size={18} />
-            <span>{c.area}</span>
+            <span>
+              {c.area}{" "}
+              <a href="/locations" className={s.areaLink}>
+                {t.nav.locations}
+              </a>
+            </span>
           </p>
           <div className={s.direct}>
             {[links.phone, links.email].map((l) => (
@@ -67,7 +74,10 @@ export function Contact({ t, num, title, lead, defaultCategory, defaultService }
           </div>
         </div>
 
-        <ContactForm f={c.form} options={formOptions()} defaultCategory={defaultCategory} defaultService={defaultService} />
+        <ContactForm f={c.form} options={formOptions()} defaultCategory={defaultCategory} defaultService={defaultService}
+          defaultFormat={defaultFormat}
+          defaultLocation={defaultLocation}
+        />
       </div>
     </Section>
   );
