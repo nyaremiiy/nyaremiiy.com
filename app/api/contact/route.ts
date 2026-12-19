@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { normalize, validateContact } from "@/src/lib/contact";
 import { saveSubmission } from "@/src/lib/submissions";
+import { getCategory, workFormats, type FormatId } from "@/src/data/services";
 
 export const runtime = "nodejs"; // needs the file system
 export const dynamic = "force-dynamic";
@@ -37,9 +38,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
+  // store readable titles instead of the slugs / ids the form sends
+  const category = getCategory(payload.category)?.title ?? payload.category;
+  const format = workFormats[payload.format as FormatId]?.title ?? payload.format;
+
   try {
     await saveSubmission({
       ...payload,
+      category,
+      format,
       source: typeof body.source === "string" ? body.source.slice(0, 100) : undefined,
       userAgent: request.headers.get("user-agent") ?? undefined,
     });

@@ -12,7 +12,8 @@ export function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html lang="uk" data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        {/* browser extensions often inject their own script here; ignore that mismatch */}
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>{children}</body>
     </html>

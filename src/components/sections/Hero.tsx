@@ -5,7 +5,7 @@ import { Icon, type IconName } from "../Icon";
 import { Blobs, IconTile, ui, cx } from "../ui";
 import s from "./Hero.module.css";
 
-const pointIcons: IconName[] = ["code", "bot", "spark"];
+const pointIcons: IconName[] = ["code", "bot", "cpu"];
 const bobs = ["", "d1", "d2"];
 
 export function Hero({ t }: { t: Dictionary }) {

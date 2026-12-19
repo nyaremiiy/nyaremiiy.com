@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
 import { navItems } from "@/src/lib/nav";
+import { categories, categoryPath } from "@/src/data/services";
 import { Icon } from "../Icon";
 import { Logo } from "../Logo";
 import { Section, ui, cx } from "../ui";
@@ -69,6 +70,15 @@ export function Footer({ t }: { t: Dictionary }) {
               <FooterLink l={links.github} />
             </div>
           </div>
+
+          <nav aria-label="Послуги у футері" className={s.colServices}>
+            <h2 className={s.colTitle}>{f.servicesTitle}</h2>
+            {categories.map((c) => (
+              <a key={c.slug} href={categoryPath(c.slug)} className={s.navLink}>
+                {c.title}
+              </a>
+            ))}
+          </nav>
 
           <nav aria-label="Навігація у футері" className={s.colNav}>
             <h2 className={s.colTitle}>{f.navTitle}</h2>

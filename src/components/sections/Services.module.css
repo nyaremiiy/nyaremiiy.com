@@ -76,7 +76,151 @@
   color: var(--accent);
 }
 
+
+.titleLink {
+  color: inherit;
+}
+
+.titleLink:hover {
+  color: var(--accent);
+}
+
+/* ---------- all directions (compact link cards) ---------- */
+.directions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.dirHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.dirTitle {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.dirLead {
+  margin: 8px 0 0;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.dirGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+}
+
+.dir {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.dir:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.dirNum {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.dirIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--chip);
+  color: var(--accent);
+}
+
+.dirText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dirName {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.dirShort {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.dirArrow {
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.dir:hover .dirArrow {
+  transform: translateX(3px);
+}
+
 @media (max-width: 767px) {
+  .dirTitle {
+    font-size: 24px;
+  }
+
+  .dir {
+    padding: 14px;
+  }
+
   .inner {
     gap: 28px;
   }

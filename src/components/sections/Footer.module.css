@@ -87,6 +87,11 @@
   flex: 0 1 160px;
 }
 
+.colServices {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
 .colTitle {
   margin: 0 0 10px;
   font-family: var(--font-mono);
@@ -220,7 +225,8 @@
     gap: 32px;
   }
 
-  .colNav {
+  .colNav,
+  .colServices {
     flex-basis: 100%;
   }
 

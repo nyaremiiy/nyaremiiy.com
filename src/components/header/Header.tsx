@@ -75,7 +75,8 @@ export function Header({ t }: Props) {
     );
   };
 
-  const current = (href: string) => (href === pathname ? "page" : undefined);
+  const current = (href: string) =>
+    href === pathname || (href !== "/" && !href.includes("#") && pathname.startsWith(`${href}/`)) ? "page" : undefined;
 
   return (
     <header className={s.header}>

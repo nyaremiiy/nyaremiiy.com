@@ -3,14 +3,22 @@ import { Icon } from "../Icon";
 import { Section, SectionHead, cx } from "../ui";
 import s from "./Faq.module.css";
 
+type Props = {
+  t: Dictionary;
+  num: string;
+  /** Overrides for service pages; the home page uses i18n `home.faq`. */
+  items?: { q: string; a: string }[];
+  title?: string;
+};
+
 /** Native <details> accordion: works without JavaScript and with the keyboard. */
-export function Faq({ t, num }: { t: Dictionary; num: string }) {
+export function Faq({ t, num, items, title }: Props) {
   const f = t.home.faq;
   return (
     <Section id="faq" minHeight={0} innerClassName={s.inner} labelledBy="faq-title">
-      <SectionHead num={num} label={f.label} title={f.title} titleId="faq-title" />
+      <SectionHead num={num} label={f.label} title={title ?? f.title} titleId="faq-title" />
       <div className={s.list} data-reveal-stagger>
-        {f.items.map((it) => (
+        {(items ?? f.items).map((it) => (
           <details key={it.q} className={cx("glass", s.item)}>
             <summary className={s.q}>
               <span>{it.q}</span>

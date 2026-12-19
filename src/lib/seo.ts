@@ -5,6 +5,7 @@ import { jobs } from "@/src/data/experience";
 import { certificateYears, verifyUrl } from "@/src/data/certificates";
 import { skillGroups } from "@/src/data/skills";
 import { mentoringPlans } from "@/src/data/mentoring";
+import { categories, categoryPath, serviceArea, DEFAULT_PRICE, type FormatId, type ServicePageData } from "@/src/data/services";
 
 /** Absolute URL for a path on this site. */
 export const abs = (path: string) => new URL(path, siteUrl).toString();
@@ -43,15 +44,34 @@ function person() {
   };
 }
 
-/** Home › page, for /cv and /mentoring (shown as a path instead of a raw URL in results). */
-const breadcrumbs = (path: string, name: string) => ({
+/** Home › … › page (shown as a path instead of a raw URL in results). */
+export type Crumb = { name: string; path: string };
+const crumbList = (path: string, trail: Crumb[]) => ({
   "@type": "BreadcrumbList",
   "@id": abs(`${path}#breadcrumbs`),
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: profile.name, item: abs("/") },
-    { "@type": "ListItem", position: 2, name, item: abs(path) },
-  ],
+  itemListElement: [{ name: profile.name, path: "/" }, ...trail].map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.name,
+    item: abs(c.path),
+  })),
 });
+const breadcrumbs = (path: string, name: string) => crumbList(path, [{ name, path }]);
+
+/**
+ * Where a service is provided: the towns I travel to (on-site formats) and/or the whole
+ * of Ukraine (remote). One list, no per-city duplicate pages.
+ */
+export function areaServed(formats: FormatId[] = ["onsite", "remote"]) {
+  const local = formats.includes("onsite")
+    ? [
+        ...serviceArea.cities.map((name) => ({ "@type": "City", name })),
+        { "@type": "AdministrativeArea", name: "Яворівський район, Львівська область" },
+      ]
+    : [];
+  const country = formats.includes("remote") || local.length === 0 ? [{ "@type": "Country", name: "Україна" }] : [];
+  return [...local, ...country];
+}
 
 const website = () => ({
   "@type": "WebSite",
@@ -75,8 +95,8 @@ export function buildHomeJsonLd() {
     image: abs("/og.png"),
     email: profile.email,
     telephone: profile.phone,
-    areaServed: { "@type": "Country", name: "Україна" },
-    address: { "@type": "PostalAddress", addressCountry: "UA" },
+    areaServed: areaServed(),
+    address: { "@type": "PostalAddress", addressRegion: "Львівська область", addressCountry: "UA" },
     // lowest one-off project price (monthly support is not a project price)
     priceRange: `від ${Math.min(...sv.items.filter((it) => !it.price.includes("/міс")).map((it) => priceNumber(it.price) ?? Infinity)).toLocaleString("uk-UA")} грн`,
     currenciesAccepted: "UAH",
@@ -86,7 +106,8 @@ export function buildHomeJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: sv.title,
-      itemListElement: sv.items.map((it) => ({
+      itemListElement: [
+        ...sv.items.map((it) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: it.title, description: it.text, provider: { "@id": businessId } },
         priceSpecification: {
@@ -96,6 +117,12 @@ export function buildHomeJsonLd() {
           ...(it.price.includes("/міс") ? { unitText: "MONTH" } : {}),
         },
       })),
+        // every direction, linked to its own page
+        ...categories.map((c) => ({
+          "@type": "Offer",
+          itemOffered: { "@id": abs(`${categoryPath(c.slug)}#service`) },
+        })),
+      ],
     },
   };
   const work = cases.map((c) => ({
@@ -213,6 +240,108 @@ export function buildMentoringJsonLd() {
         })),
       },
       person(),
+    ],
+  };
+}
+
+/** knowsAbout for the person: skills plus the service directions. */
+function personWithServices() {
+  return { ...person(), knowsAbout: [...allSkills(), ...categories.map((c) => c.title)] };
+}
+
+function serviceNode(page: ServicePageData, path: string, category?: string) {
+  const priced = page.prices.filter((p) => p.price !== DEFAULT_PRICE);
+  return {
+    "@type": "Service",
+    "@id": abs(`${path}#service`),
+    name: page.title,
+    serviceType: page.title,
+    ...(category ? { category } : {}),
+    description: page.metaDescription,
+    url: abs(path),
+    provider: { "@id": personId },
+    areaServed: areaServed(page.formats),
+    availableLanguage: ["uk"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: page.title,
+      itemListElement: page.items.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+    },
+    ...(priced.length
+      ? {
+          offers: priced.map((p) => ({
+            "@type": "Offer",
+            name: p.title,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: priceNumber(p.price),
+              priceCurrency: "UAH",
+              ...(p.price.includes("/міс") ? { unitText: "MONTH" } : {}),
+            },
+          })),
+        }
+      : {}),
+  };
+}
+
+/** /services/<category> and /services/<category>/<landing>. */
+export function buildServiceJsonLd(page: ServicePageData, path: string, trail: Crumb[], category?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      website(),
+      {
+        "@type": "WebPage",
+        "@id": abs(`${path}#page`),
+        url: abs(path),
+        name: page.metaTitle,
+        description: page.metaDescription,
+        inLanguage: "uk-UA",
+        isPartOf: { "@id": websiteId },
+        breadcrumb: { "@id": abs(`${path}#breadcrumbs`) },
+        mainEntity: { "@id": abs(`${path}#service`) },
+      },
+      crumbList(path, trail),
+      serviceNode(page, path, category),
+      {
+        "@type": "FAQPage",
+        "@id": abs(`${path}#faq`),
+        mainEntity: page.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+      personWithServices(),
+    ],
+  };
+}
+
+/** /services: the list of directions. */
+export function buildServicesIndexJsonLd() {
+  const t = getDictionary();
+  const path = "/services";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      website(),
+      {
+        "@type": "CollectionPage",
+        "@id": abs(`${path}#page`),
+        url: abs(path),
+        name: t.meta.servicesTitle,
+        description: t.meta.servicesDescription,
+        inLanguage: "uk-UA",
+        isPartOf: { "@id": websiteId },
+        breadcrumb: { "@id": abs(`${path}#breadcrumbs`) },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: categories.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.title,
+            url: abs(categoryPath(c.slug)),
+          })),
+        },
+      },
+      breadcrumbs(path, t.nav.services),
+      personWithServices(),
     ],
   };
 }

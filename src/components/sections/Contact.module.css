@@ -76,6 +76,61 @@
   line-height: 1.5;
 }
 
+/* two fields side by side on wide forms, stacked on phones */
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+
+.row:empty {
+  display: none;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238b7fae' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  text-overflow: ellipsis;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.select option {
+  color: #1a1330;
+  background: #fff;
+}
+
+/* short highlight after an "Обговорити" button filled the form */
+.flash {
+  animation: flash 1.6s ease;
+}
+
+@keyframes flash {
+  0%,
+  100% {
+    box-shadow: var(--shadow-md);
+  }
+  25% {
+    box-shadow:
+      0 0 0 3px var(--accent),
+      var(--shadow-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flash {
+    animation: none;
+  }
+}
+
 .error {
   font-size: 13px;
   font-weight: 600;
@@ -250,4 +305,20 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+.area {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.area svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
 }

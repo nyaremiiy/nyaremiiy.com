@@ -2,6 +2,7 @@ import type { Dictionary } from "@/src/i18n";
 import { profile } from "@/src/data/profile";
 import { Icon, type IconName } from "../Icon";
 import { Section, SectionHead, cx, ui } from "../ui";
+import { formOptions } from "@/src/data/services";
 import { ContactForm } from "./ContactForm";
 import s from "./Contact.module.css";
 
@@ -20,12 +21,22 @@ export function isExternal(href: string) {
   return href.startsWith("http");
 }
 
-export function Contact({ t, num }: { t: Dictionary; num: string }) {
+type ContactProps = {
+  t: Dictionary;
+  num: string;
+  /** Overrides for service pages. */
+  title?: string;
+  lead?: string;
+  defaultCategory?: string;
+  defaultService?: string;
+};
+
+export function Contact({ t, num, title, lead, defaultCategory, defaultService }: ContactProps) {
   const c = t.home.contact;
   const links = contactLinks();
   return (
     <Section id="contact" minHeight={0} innerClassName={s.inner} labelledBy="contact-title">
-      <SectionHead num={num} label={c.label} titleId="contact-title" title={c.title} lead={c.lead} />
+      <SectionHead num={num} label={c.label} titleId="contact-title" title={title ?? c.title} lead={lead ?? c.lead} />
 
       <div className={s.layout}>
         <div className={s.side} data-reveal>
@@ -36,6 +47,10 @@ export function Contact({ t, num }: { t: Dictionary; num: string }) {
           <p className={s.reply}>
             <span className={cx("pulse", s.replyDot)} aria-hidden="true" />
             {c.reply}
+          </p>
+          <p className={s.area}>
+            <Icon name="pin" size={18} />
+            <span>{c.area}</span>
           </p>
           <div className={s.direct}>
             {[links.phone, links.email].map((l) => (
@@ -52,7 +67,7 @@ export function Contact({ t, num }: { t: Dictionary; num: string }) {
           </div>
         </div>
 
-        <ContactForm f={c.form} />
+        <ContactForm f={c.form} options={formOptions()} defaultCategory={defaultCategory} defaultService={defaultService} />
       </div>
     </Section>
   );

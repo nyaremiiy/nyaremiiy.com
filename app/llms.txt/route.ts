@@ -4,6 +4,7 @@ import { cases } from "@/src/data/cases";
 import { jobs } from "@/src/data/experience";
 import { certificateYears, verifyUrl } from "@/src/data/certificates";
 import { abs } from "@/src/lib/seo";
+import { DEFAULT_PRICE, categories, categoryPath, landingPath, landings, serviceArea, workFormats } from "@/src/data/services";
 import { uniqueSkills } from "@/src/components/sections/Skills";
 
 export const dynamic = "force-static";
@@ -25,7 +26,7 @@ export function GET() {
     "",
     `> ${h.hero.lead}`,
     "",
-    `Сайт: ${abs("/")} · CV: ${abs("/cv")} · Менторство: ${abs("/mentoring")}`,
+    `Сайт: ${abs("/")} · Послуги: ${abs("/services")} · CV: ${abs("/cv")} · Менторство: ${abs("/mentoring")}`,
     "",
     "## Контакти",
     `- Telegram: ${profile.telegramHandle} (${profile.telegram}) — найшвидший спосіб`,
@@ -35,6 +36,23 @@ export function GET() {
     "",
     "## Послуги (ціни договірні, орієнтовні «від»)",
     ...h.services.items.map((s) => `- ${s.title} — ${s.price}. ${s.text}`),
+    "",
+    "## Напрямки послуг",
+    `${serviceArea.remote} Виїзд: ${serviceArea.localities.join(", ")}. ${serviceArea.schedule}`,
+    "",
+    ...categories.flatMap((c) => {
+      const price = c.prices.filter((p) => p.price !== DEFAULT_PRICE).map((p) => `${p.title} — ${p.price}`);
+      return [
+        `### ${c.title} (${abs(categoryPath(c.slug))})`,
+        c.lead,
+        `- Формат: ${c.formats.map((f) => workFormats[f].title).join(", ")}`,
+        `- Вартість: ${price.length ? price.join("; ") : DEFAULT_PRICE}`,
+        `- Роботи: ${c.items.join(", ")}`,
+        "",
+      ];
+    }),
+    "Окремі сторінки популярних послуг:",
+    ...landings.map((l) => `- ${l.title}: ${abs(landingPath(l))}`),
     "",
     `## ${h.process.title}`,
     ...h.process.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.text}`),

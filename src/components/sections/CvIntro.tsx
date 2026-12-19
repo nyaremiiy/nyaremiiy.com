@@ -27,7 +27,7 @@ export function CvIntro({ t }: { t: Dictionary }) {
             LinkedIn
           </a>
         </div>
-        <a href="/#services" className={s.back}>
+        <a href="/services" className={s.back}>
           {t.cvPage.backHome}
           <Icon name="arrowRight" size={16} />
         </a>
