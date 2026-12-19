@@ -22,7 +22,7 @@ export type Submission = ContactPayload & {
  * Override with SUBMISSIONS_FILE. The default folder `data/` is git-ignored and is
  * never served to the web (it is outside /public).
  */
-export const SUBMISSIONS_FILE = process.env.SUBMISSIONS_FILE ?? path.join(process.cwd(), "data", "submissions.jsonl");
+export const SUBMISSIONS_FILE = process.env.SUBMISSIONS_FILE ?? path.join(/* turbopackIgnore: true */ process.cwd(), "data", "submissions.jsonl");
 export const UPLOADS_DIR = process.env.UPLOADS_DIR ?? path.join(path.dirname(SUBMISSIONS_FILE), "uploads");
 
 export type Photo = { bytes: Uint8Array; ext: string; mime: string };
@@ -39,7 +39,7 @@ export async function savePhotos(id: string, photos: Photo[]): Promise<string[]>
   const names: string[] = [];
   for (const [i, p] of photos.entries()) {
     const name = `${i + 1}.${p.ext}`;
-    await writeFile(path.join(dir, name), p.bytes, { mode: 0o640 });
+    await writeFile(path.join(/* turbopackIgnore: true */ dir, name), p.bytes, { mode: 0o640 });
     names.push(`${id}/${name}`);
   }
   return names;
